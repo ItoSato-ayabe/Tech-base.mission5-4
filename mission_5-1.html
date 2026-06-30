@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <title>Mission 5-1</title>
+    </head>
+    <body>
+        <div id = "tokyoweather">ここに表示</div>
+        <script>
+            fetch('https://weather.tsukumijima.net/api/forecast?city=130010')
+        .then((response) => response.json())
+        .then((data) => {
+          const tomorrowForecast = data.forecasts[1];
+          const weather = tomorrowForecast.telop;
+          const maxTemp = tomorrowForecast.temperature.max.celsius;
+          const minTemp = tomorrowForecast.temperature.min.celsius;
+          const message = `${weather}（最高気温: ${maxTemp} / 最低気温: ${minTemp}）`;
+          document.getElementById('tokyoweather').innerText = message;
+        });
+        </script>
+    </body>
+</html>
